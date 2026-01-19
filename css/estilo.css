@@ -1,0 +1,415 @@
+/* General */
+* { 
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* fondo base oscuro */
+body {
+    background-color: rgb(42, 27, 48);
+    overflow-x: hidden;
+}
+
+#estrellas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body > *:not(#estrellas) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Header */
+header {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    z-index: 2000;
+}
+
+header .logo {
+    width: 1000px;
+    height: 300px;
+    cursor: default;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    z-index: 1;
+}
+
+header .logo:hover {
+    cursor: pointer;
+}
+
+.contenedor-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    width: 100%;
+    z-index: 10;
+    position: relative;
+}
+
+.nav-left,
+.nav-center,
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+
+/* Centro: enlaces */
+.nav-center ul {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+}
+
+.nav-center li a,
+.nav-right a {
+    text-decoration: none;
+    padding: 6px 15px;
+    border-radius: 20px;
+    color: #ffffff;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.nav-center li a:hover,
+.nav-right a:hover {
+    background: #110011;
+    color: #ffffff;
+}
+
+
+
+/* Izquierda: buscador */
+.buscador {
+    display: flex;
+    gap: 10px;
+}
+
+#input-buscar {
+    width: 200px;
+    height: 30px;
+    border: none;
+    border-radius: 15px;
+    text-align: center;
+}
+
+#boton-buscar {
+    width: 80px;
+    height: 30px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+#boton-buscar:hover {
+    background-color: #110011;
+    color: #DDCCDD;
+}
+
+/* Fieldset */
+fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Contenedor h2 */
+.contenedor-h2 {
+    border-radius: 15px;
+    box-shadow: -1px -1px 6px 0 rgb(243, 243, 243),
+        4px 4px 16px 2px rgb(124, 187, 255);
+}
+
+h2 {
+    margin-left: 12%;
+    font-size: 40px;
+    color: white;
+    text-shadow: 0 0 10px rgb(255, 217, 105),
+        0 0 20px rgb(255, 217, 105),
+        0 0 40px rgb(255, 217, 105),
+        0 0 80px rgb(255, 217, 105);
+}
+
+/* Carrusel */
+.contenedor-carrusel {
+    margin-top: 1%;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    padding: 0 40px;
+    color: white;
+}
+
+.carrusel {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    gap: 20px;
+    padding: 20px 0;
+    scrollbar-width: none;
+}
+
+.carrusel::-webkit-scrollbar {
+    display: none;
+}
+
+
+.flip-card-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+.flip-card {
+    width: 200px;
+    height: 300px;
+    flex: 0 0 auto;
+    scroll-snap-align: center;
+    perspective: 1000px;
+    background-color: transparent;
+    margin: 10px; /* o usa margin: auto si prefieres centrado vertical */
+}
+
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+    box-shadow: 0 8px 14px 0 rgba(0, 0, 0, 0.2);
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    object-fit: cover;
+    border-radius: 10px;
+
+
+}
+
+.flip-card-back {
+    transform: rotateY(180deg);
+}
+
+/* Estilo base para ambas flechas */
+.flecha {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  font-size: 24px;
+  line-height: 40px;
+  text-align: center;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+/* Flecha izquierda */
+.flecha  #izquierda {
+  left: -20px;
+}
+
+/* Flecha derecha */
+.flecha #derecha {
+  right: -20px;
+}
+
+/* Efecto hover */
+.flecha:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* Deshabilitar selección de texto accidental */
+.flecha:focus {
+  outline: none;
+}
+
+/* Iconos tipo SVG opcional */
+.flecha svg {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.diapositiva {
+    flex: 1;
+    width: calc(100% / 6);
+    height: 220px;
+}
+
+.diapositiva img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.diapositiva:hover {
+    cursor: pointer;
+}
+
+/* ======= HAMBURGUESA Y RESPONSIVE ======= */
+
+/* Botón hamburguesa oculto por defecto */
+.menu-toggle {
+    display: none;
+    font-size: 30px;
+    color: white;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+/* Menú responsive */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background-color: #2a1b30;
+        gap: 20px;
+        padding: 10px 20px;
+        border-radius: 10px;
+        margin-top: 10px;
+    }
+
+    .menu.abierto {
+        display: flex;
+    }
+
+    .nav-left, .nav-center, .nav-right {
+        flex-direction: column;
+        width: 100%;
+        align-items: flex-start;
+    }
+
+    .nav-center ul {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        padding: 0;
+    }
+
+    .nav-center li a,
+    .nav-right a {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .buscador {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    #input-buscar, #boton-buscar {
+        width: 100%;
+    }
+
+    header .logo {
+        width: 80%;
+        height: auto;
+    }
+
+    .contenedor-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 20px;
+    }
+}
+.footer {
+    background-color: #2a1f36;
+    color: white;
+    padding: 40px 20px;
+    font-family: Arial, sans-serif;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 40px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-left, .footer-center, .footer-right {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer h3, .footer h4 {
+    color: #FFD764;
+    margin-bottom: 10px;
+}
+
+.footer p, .footer a {
+    color: #ccc;
+    font-size: 14px;
+    line-height: 1.5;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+.footer-center ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-center ul li {
+    margin: 6px 0;
+}
+
+/* Media query para dispositivos móviles */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-left, .footer-center, .footer-right {
+        width: 100%;
+    }
+}
+
